@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b24">
+  <meta name="robots" content="noindex">
+  <title>Bloom Relay</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px system-ui, sans-serif;
+      background: #172b24;
+      color: #fbf3dd;
+      --muted: #becfc0;
+      --mint: #a9e3b2;
+      --peach: #ffc2a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 60% 0, #2e5140, transparent 62%);
+    }
+    main {
+      width: min(100%, 430px);
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 19px max(22px, env(safe-area-inset-bottom));
+    }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font: bold clamp(2.15rem, 9.5vw, 3rem)/1 Georgia, serif; letter-spacing: -.055em; }
+    #progress { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    #guide { color: var(--muted); font-size: .92rem; line-height: 1.4; margin: 12px 0 16px; }
+    .garden {
+      --accent: var(--mint);
+      background: #203b30;
+      border: 1px solid #587765;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+    .garden:last-of-type { --accent: var(--peach); background: #363c31; border-color: #726558; }
+    h2 { color: var(--accent); margin: 0 0 7px 3px; font-size: .82rem; font-weight: 720; }
+    .board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    button {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #fff4bc; outline-offset: 2px; }
+    .tile {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #405849;
+      color: #fff3da;
+      font: bold 1.2rem/1 system-ui, sans-serif;
+    }
+    .tile[aria-disabled=true] { cursor: default; }
+    .tile.wall { background: #202f27; box-shadow: inset 0 0 0 1px #39463c; }
+    .tile.water {
+      background: repeating-linear-gradient(145deg, #253e47 0 5px, #2a4752 5px 7px);
+      color: #b6dce9;
+    }
+    .tile.seed { background: #505442; color: #fff0a8; }
+    .tile.open { background: #b6d293; color: #1b3127; }
+    .tile.route { border-color: var(--accent); }
+    .tile.player { background: var(--accent); color: #172b24; }
+    .tile.player span { animation: arrive 170ms ease-out; }
+    .tile.open span { animation: grow 250ms ease-out; }
+    @keyframes arrive { from { transform: scale(.65); } to { transform: scale(1); } }
+    @keyframes grow { from { opacity: .3; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+    #status { margin: 10px 0; min-height: 2.5em; color: #f5e6bf; font-size: .9rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .controls button {
+      min-height: 44px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid #829d8b;
+      color: #fbf3dd;
+      background: #253e33;
+    }
+    .controls button:disabled { opacity: .55; cursor: default; }
+    #next { background: var(--mint); color: #162a21; font-weight: 720; }
+    [hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+  </style>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Bloom Relay</h1>
+      <span id="progress"></span>
+    </header>
+    <p id="guide">Toca numa casa vizinha. Uma semente ✿ faz crescer uma ponte no outro jardim. Leva os dois jardineiros até às saídas ◇.</p>
+    <section class="garden" aria-labelledby="mint">
+      <h2 id="mint">Jardim Menta</h2>
+      <div class="board"></div>
+    </section>
+    <section class="garden" aria-labelledby="coral">
+      <h2 id="coral">Jardim Coral</h2>
+      <div class="board"></div>
+    </section>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <div class="controls">
+      <button id="next" type="button" hidden>Próximo jardim</button>
+      <button id="undo" type="button">Desfazer</button>
+      <button id="reset" type="button">Recomeçar</button>
+    </div>
+  </main>
+</body>
+</html>
