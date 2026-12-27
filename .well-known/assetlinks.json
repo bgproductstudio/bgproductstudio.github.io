@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bgproductstudio.qutea",
+      "sha256_cert_fingerprints": [
+        "AE:0D:91:AE:A8:A5:04:65:6E:F7:75:7E:E8:5A:F2:F3:77:E5:01:8A:02:66:64:20:97:9C:81:AE:7C:2B:D4:D6"
+      ]
+    }
+  }
+]
